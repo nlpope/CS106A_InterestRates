@@ -12,9 +12,8 @@ import acm.program.*;
 
 public class CS106A_InterestRates extends ConsoleProgram
 {	
-	public static String introMsg = "Interest rate calculation program. Calculates after one year.";
-	public static int timeElapsed = 1;
-	//testing static absence - just try to print it
+	public String introMsg = "Interest rate calculation program. Calculates after one year.";
+	public int timeElapsed = 1;
 	public double balanceAfterOneYear;
 	
 	public void run()
