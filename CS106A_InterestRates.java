@@ -16,9 +16,9 @@ public class CS106A_InterestRates extends ConsoleProgram
 {	
 	public String introMsg = "Interest rate calculation program. Calculates after one year.";
 	public double principal;
+	public double newPrincipal;
 	public double annualRate;
 	public int timeElapsed = 1;
-	public double balanceAfterElapsedTime;
 	
 	public void run()
 	{ 
@@ -36,20 +36,13 @@ public class CS106A_InterestRates extends ConsoleProgram
 	}
 	
 	
-	//incomplete; I need to correct the algorithm for calculating COMPOUNDING interest
-	//see "calculating compound interest" bookmark in browser
 	public void calculateAndDisplayInterestRates()
 	{
-		double updatingPrincipal = 0;
+		newPrincipal = principal + ((annualRate / 100) * principal); //this is yr 1
 		for(int i = 1; i <= timeElapsed; i++) {
-			//Principal * (1 + ((interest rate/100)/ 1))^(1*time elapsed)
-			balanceAfterElapsedTime = principal + (principal);
-			updatingPrincipal += balanceAfterElapsedTime
-			
-			
-			//balanceAfterElapsedTime = (((annualRate / 100) * principal) + principal) * i;
-			if (timeElapsed == 1) { println("Balance after 1 year = " + balanceAfterElapsedTime); }
-			else { println("Balance after " + i + " years = " + balanceAfterElapsedTime);}
+			if (i > 1) { newPrincipal += ((annualRate / 100) * newPrincipal); }
+			if (i == 1) { println("Balance after 1 year = " + newPrincipal); }
+			else { println("Balance after " + i + " years = " + newPrincipal);}
 		}
 	}
 }
