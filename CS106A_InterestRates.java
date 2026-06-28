@@ -4,10 +4,9 @@
  * This Java program calculates the balance of an account 
  * after one year given the interest rate and principal.
  * 
- * final balance formula:
- * ((interest Amount [percentage] * Principal [starting balance]) + Principal) * Time Elapsed
- * 
- * Principal * (1 + ((interest rate/100)/ 1))^(1*time elapsed)
+ * final balance formulas:
+ * newPrincipal = principal + ((annualRate / 100) * principal); //this is yr 1
+ * newPrincipal += ((annualRate / 100) * newPrincipal //this is anything > yr 1
  */
 
 import acm.program.*;
@@ -38,11 +37,11 @@ public class CS106A_InterestRates extends ConsoleProgram
 	
 	public void calculateAndDisplayInterestRates()
 	{
+		println("using new format code");
 		newPrincipal = principal + ((annualRate / 100) * principal); //this is yr 1
 		for(int i = 1; i <= timeElapsed; i++) {
 			if (i > 1) { newPrincipal += ((annualRate / 100) * newPrincipal); }
-			if (i == 1) { println("Balance after 1 year = " + newPrincipal); }
-			else { println("Balance after " + i + " years = " + newPrincipal);}
+			println("Balance after " + i + " year" + (i == 1 ? "" : "s") + " = " + newPrincipal);
 		}
 	}
 }
